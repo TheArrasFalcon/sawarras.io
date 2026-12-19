@@ -40,6 +40,7 @@ module.exports = {
             private: false,
 
             properties: {
+                round_arena: true,
                 allow_server_travel: false,
                 bot_cap: 20,
                 daily_tank: {
