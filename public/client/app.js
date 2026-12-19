@@ -92,7 +92,7 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
     global.tips = tips[Math.floor(Math.random() * tips.length)];
 
     // Window setup <3
-    global.mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
+    global.mobile = true;
     global.mobile && document.body.classList.add("mobile");
     !global.mobile && document.body.classList.add("not-mobile");
     if (global.mobile) {
