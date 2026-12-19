@@ -241,6 +241,8 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
         }
         if (!document.getElementById("optNames").value) document.getElementById("optNames").value = "offense";
         if (!document.getElementById("optCanvas").value) document.getElementById("optCanvas").value = "auto";
+        document.getElementById("showJoystick").checked = true;
+util.submitToLocalStorage("showJoystick");
         loadSettings();
         // Keybinds stuff
         keybinderHandler.initalize("controlSettings", "resetControls", "keybinds"); // Gameplay keys
