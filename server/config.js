@@ -49,12 +49,12 @@ module.exports = {
     servers: [
         {
             share_client_server: false,
-            host: "localhost:3001",
+            host: "sawarras-io.onrender.com",
             port: 3001,
             id: "la",
 
-            region: "Local",
-            location: "Localhost",
+            region: "sawarras-io.onrender.com",
+            location: "sawarras-io.onrender.com",
             gamemode: ["ffa"],
             player_cap: 80,
 
@@ -84,12 +84,12 @@ module.exports = {
         },
         {
             share_client_server: false,
-            host: "localhost:3002",
+            host: "sawarras-io.onrender.com",
             port: 3002,
             id: "lb",
 
-            region: "Local",
-            location: "Localhost",
+            region: "sawarras-io.onrender.com",
+            location: "sawarras-io.onrender.com",
             gamemode: ["space", "open_tdm"],
             player_cap: 80,
 
@@ -104,12 +104,12 @@ module.exports = {
         },
         {
             share_client_server: false,
-            host: "localhost:3003",
+            host: "sawarras-io.onrender.com",
             port: 3003,
             id: "lc",
 
-            region: "Local",
-            location: "Localhost",
+            region: "sawarras-io.onrender.com",
+            location: "sawarras-io.onrender.com",
             gamemode: ["tdm"],
             player_cap: 80,
 
@@ -126,7 +126,7 @@ module.exports = {
                 },
                 server_travel: [
                     {
-                        ip: "localhost:3001", // destination server host, don't add "https://" or any slashes to it
+                        ip: "sawarras-io.onrender.com", // destination server host, don't add "https://" or any slashes to it
                         portal_properties: {
                             spawn_chance: 3, // chance for a portal to spawn somewhere in the map each loop iteration (higher = lower chances, lower = higher chance)
                             color: "blue" // portal color
@@ -137,12 +137,12 @@ module.exports = {
         },
         {
             share_client_server: false,
-            host: "localhost:3004",
+            host: "sawarras-io.onrender.com",
             port: 3004,
             id: "ld",
 
-            region: "Local",
-            location: "Localhost",
+            region: "sawarras-io.onrender.com",
+            location: "sawarras-io.onrender.com",
             gamemode: ["mothership"],
             player_cap: 80,
 
@@ -158,12 +158,12 @@ module.exports = {
         },
         {
             share_client_server: false,
-            host: "localhost:3101",
+            host: "sawarras-io.onrender.com",
             port: 3101,
             id: "lpa",
 
-            region: "Local",
-            location: "Localhost",
+            region: "sawarras-io.onrender.com",
+            location: "sawarras-io.onrender.com",
             gamemode: ["sandbox"],
             player_cap: 80,
 
