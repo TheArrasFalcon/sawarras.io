@@ -1,7 +1,7 @@
 module.exports = {
     // Public
     index: "index.html",
-    host: "https://onrender.com",
+    host: "sawarras-io" + ".onrender.com",
     port: process.env.PORT || 3000,
 
     // Server
@@ -26,7 +26,7 @@ module.exports = {
     servers: [
         {
             share_client_server: true,
-            host: "https://onrender.com",
+            host: "sawarras-io" + ".onrender.com",
             port: process.env.PORT || 3000,
             id: "la",
 
@@ -121,8 +121,8 @@ module.exports = {
     bot_cap: 0,
     bot_xp_gain: 60,
     bot_start_level: 45,
-    bot_skill_upgrade_chances:,
-    bot_class_upgrade_chances:,
+    bot_skill_upgrade_chances: new Array(1, 1, 3, 4, 4, 4, 4, 2, 1, 1),
+    bot_class_upgrade_chances: new Array(1, 5, 20, 37, 37),
     bot_name_prefix: "[AI] ",
 
     spawn_class: "basic",
@@ -198,16 +198,16 @@ module.exports = {
     boss_types: [
         {
             bosses: ["eliteDestroyer", "eliteGunner", "eliteSprayer", "eliteBattleship", "eliteSpawner"],
-            amount:, chance: 2, nameType: "a"
+            amount: new Array(5, 5, 4, 2, 1), chance: 2, nameType: "a"
         },
         {
             bosses: ["roguePalisade"],
-            amount:, chance: 1, nameType: "castle",
+            amount: new Array(4, 1), chance: 1, nameType: "castle",
             message: "A strange trembling..."
         },
         {
             bosses: ["summoner", "eliteSkimmer", "nestKeeper"],
-            amount:, chance: 1, nameType: "a",
+            amount: new Array(2, 2, 1), chance: 1, nameType: "a",
             message: "A strange trembling..."
         }
     ],
