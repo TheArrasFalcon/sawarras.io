@@ -2,7 +2,8 @@ module.exports = {
     // Public
     index: "index.html", // Where the main menu is located (in the /public folder).
     host: "sawarras-io.onrender.com", // Web server domain. If the host is 'localhost:NUMBER', the NUMBER must be the port setting.
-    port: 3000, // Which port to run the web server on.
+    port: process.env.PORT || 3000,
+, // Which port to run the web server on.
 
     // Server
     broadcast_divisor: 1, // How often to send entity/camera updates, in ticks. 1 = every tick.
@@ -50,7 +51,8 @@ module.exports = {
         {
             share_client_server: false,
             host: "sawarras-io.onrender.com",
-            port: 3001,
+            port: process.env.PORT || 3001,
+,
             id: "la",
 
             region: "sawarras-io.onrender.com",
@@ -85,7 +87,8 @@ module.exports = {
         {
             share_client_server: false,
             host: "sawarras-io.onrender.com",
-            port: 3002,
+            port: process.env.PORT || 3002,
+,
             id: "lb",
 
             region: "sawarras-io.onrender.com",
@@ -105,7 +108,8 @@ module.exports = {
         {
             share_client_server: false,
             host: "sawarras-io.onrender.com",
-            port: 3003,
+            port: process.env.PORT || 3003,
+,
             id: "lc",
 
             region: "sawarras-io.onrender.com",
@@ -138,7 +142,8 @@ module.exports = {
         {
             share_client_server: false,
             host: "sawarras-io.onrender.com",
-            port: 3004,
+            port: process.env.PORT || 3004,
+,
             id: "ld",
 
             region: "sawarras-io.onrender.com",
@@ -159,7 +164,8 @@ module.exports = {
         {
             share_client_server: false,
             host: "sawarras-io.onrender.com",
-            port: 3101,
+            port: process.env.PORT || 3101,
+,
             id: "lpa",
 
             region: "sawarras-io.onrender.com",
