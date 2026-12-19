@@ -32,7 +32,7 @@ module.exports = {
 
             region: "sawarras.io",
             location: "Render",
-            gamemode: ["ffa"],
+            gamemode: ["ffa", "2tdm", "maze", "mothership", "sandbox"],
             player_cap: 80,
 
             featured: true,
