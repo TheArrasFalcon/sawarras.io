@@ -92,7 +92,7 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
     global.tips = tips[Math.floor(Math.random() * tips.length)];
 
     // Window setup <3
-    global.mobile = true;
+    global.mobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent);
     global.mobile && document.body.classList.add("mobile");
     !global.mobile && document.body.classList.add("not-mobile");
     if (global.mobile) {
@@ -241,8 +241,6 @@ const THEME_V1_MAGIC = "\x6a\xba\xda\xb3\xf0";
         }
         if (!document.getElementById("optNames").value) document.getElementById("optNames").value = "offense";
         if (!document.getElementById("optCanvas").value) document.getElementById("optCanvas").value = "auto";
-        document.getElementById("showJoystick").checked = true;
-util.submitToLocalStorage("showJoystick");
         loadSettings();
         // Keybinds stuff
         keybinderHandler.initalize("controlSettings", "resetControls", "keybinds"); // Gameplay keys
