@@ -295,6 +295,7 @@ function loadGameServer(loadViaMain = false, host, port, gamemode, region, locat
         global.servers.push({ loadedViaMainServer: true, id: webProperties.id });
         setTimeout(() => {
             global.launchedOnMainServer = true;
+                        GLOBAL.loadRooms(true);
             const gameInstance = new (require("./game.js").gameServer)(
                 `${Config.host}/${webProperties.id}`,
                 Config.port,
