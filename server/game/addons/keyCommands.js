@@ -650,21 +650,42 @@ function init() {
             }
         },
         {
-            name: "Get Data",
-            keys: [[["KEY_SPECIAL_DATA", "G"]]],
-            permissionLevel: 1,
-            run: ({ socket, player }) => {
-                const t = target(player);
-                const e = nearest(entities, t);
-                if (e.bond) return;
-                let message = [
-                    `Selected ${e.name || (e.isPlayer ? "an unnamed player" : "a")}${(e.name || e.isPlayer) ? "'s" : ""} ${e.label} (ID #${e.id}).`,
-                    `Score: ${e.skill.score};`,
-                    `Build: ${e.skill.raw.join("/")};`
-                ];
-                socket.talk("Em", 20_000, JSON.stringify(message));
+                    name: "Control / Clone",
+        keys: [[["KEY_SPECIAL_DATA", "G"]]],
+        permissionLevel: 1,
+        run: ({ socket, player }) => {
+            if (!player.body) return;
+            const body = player.body;
+            const t = target(player);
+            const e = nearest(entities, t);
+            if (!e || e.bond) return;
+
+            // 1. Cursor is on your own tank -> Clone yourself
+            if (e.id === body.id) {
+                let clone = new Entity({ x: body.x, y: body.y });
+                clone.define(body.defs);
+                clone.team = body.team;
+                clone.color = body.color;
+                clone.skill.score = body.skill.score;
+                clone.skill.set(body.skill.raw);
+                clone.define({ CONTROLLERS: ["nearestDifferentMaster", "canRepel"] });
+                socket.talk("m", 5_000, "Cloned self.");
+                return;
             }
-        },
+
+            // 2. Cursor is on another unclaimed entity -> Take control
+            if (!e.socket) {
+                body.socket = null;
+                body.define({ CONTROLLERS: ["nearestDifferentMaster"] });
+                player.body = e;
+                e.socket = socket;
+                e.define({ CONTROLLERS: [] });
+                socket.rememberedSpawn = e.defs;
+                socket.talk("m", 5_000, `Now controlling ${e.label}.`);
+            }
+        }
+    },
+
         {
             name: "Infinite level up",
             keys: [[["KEY_SPECIAL_LEVEL_UP", "N"]]],
