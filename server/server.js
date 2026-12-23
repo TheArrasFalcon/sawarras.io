@@ -206,7 +206,7 @@ server = http.createServer((req, res) => {
         case "/isOnline": {
             readString = "true";
         } break;
-        case selectedHeader: {
+                case selectedHeader: {
             // For all other routes, serve static files from the public directory
             ok = false;
             let fileToGet = path.join(publicRoot, req.url);
@@ -219,7 +219,78 @@ server = http.createServer((req, res) => {
             // Determine the file's MIME type based on its extension and serve the file stream
             const extension = fileToGet.split(".").pop();
             res.writeHead(200, { "Content-Type": mimeSet[extension] || "text/html" });
-                } else {
+            fs.createReadStream(fileToGet).pipe(res);
+        } break;
+
+        default: {
+            // For all other routes, serve static files from the public directory
+            ok = false;
+            let fileToGet = path.join(publicRoot, pathname);
+            let httpCode = 200;
+
+            // If the requested file doesn't exist or isn't a file, default to the index file
+            if (!fileToGet.startsWith(publicRoot) || !fs.existsSync(fileToGet) || !fs.lstatSync(fileToGet).isFile()) {
+                httpCode = 404;
+                fileToGet = path.join(publicRoot, Config.index);
+            }
+
+            // Determine the file's MIME type based on its extension and serve the file stream
+            const extension = fileToGet.split(".").pop();
+            res.writeHead(httpCode, { "Content-Type": mimeSet[extension] || "text/html" });
+            fs.createReadStream(fileToGet).pipe(res);
+        } break;
+    }
+
+    // If an API endpoint was handled, send the JSON response
+    if (ok) {
+        res.writeHead(200);
+        res.end(readString);
+    }
+});
+
+// Loads a game server
+function loadGameServer(loadViaMain = false, host, port, gamemode, region, location, webProperties, properties, isFeatured, isHidden, isPrivate) {
+    // Determine the new server index and initialize an empty object in the global servers array
+    if (!loadViaMain) {
+        let index = global.servers.length;
+        global.servers.push({});
+
+        // Create a new worker thread to load the game server asynchronously
+        let worker = new Worker("./server/serverLoader.js", {
+            workerData: {
+                host,
+                port: port,
+                gamemode,
+                region,
+                location,
+                webProperties,
+                properties,
+                isFeatured,
+                isHidden,
+                isPrivate,
+                index
+            }
+        });
+
+        // Listen for messages from the worker to update the server's status
+        worker.on("message", message => {
+            const flag = message.shift();
+            switch (flag) {
+                case false:
+                    // Initial load: store server details
+                    global.servers[index] = message.shift();
+                    break;
+                case true:
+                    // Update: change the server's player count
+                    global.servers[index].players = message.shift();
+                    break;
+                case "doneLoading":
+                    // Once loading is complete, trigger the server loaded callback
+                    onServerLoaded();
+                    break;
+            }
+        });
+    } else {
         let index = global.servers.length;
         global.servers.push({ loadedViaMainServer: true, id: webProperties.id });
         setTimeout(() => {
@@ -290,88 +361,6 @@ server.on("upgrade", (req, socket, head) => {
                           || global.servers.find(s => s && s.gameManager);
         if (targetServer) {
             targetServer.gameManager.socketManager.connect(ws, req);
-        } else {
-            ws.close();
-        }
-    });
-});
-
-            switch (flag) {
-                case false:
-                    // Initial load: store server details
-                    global.servers[index] = message.shift();
-                    break;
-                case true:
-                    // Update: change the server's player count
-                    global.servers[index].players = message.shift();
-                    break;
-                case "doneLoading":
-                    // Once loading is complete, trigger the server loaded callback
-                    onServerLoaded();
-                    break;
-            }
-        });
-    } else {
-        global.servers.push({ loadedViaMainServer: true });
-        setTimeout(() => { // Space it a little out.
-            if (global.launchedOnMainServer) {
-                console.warn("Only one server can be loaded via through the main server!\nProcess terminated.");
-                process.exit(1);
-            }
-            global.launchedOnMainServer = true;
-            new (require("./game.js").gameServer)(Config.host, Config.port, gamemode, region, location, webProperties, properties, isFeatured, isHidden, isPrivate, false);
-        }, 10);
-    }
-}
-
-// Server Loaded Callback
-let loadedServers = 0;
-global.onServerLoaded = () => {
-    loadedServers++;
-    // Once all servers are loaded, log the status and routing table
-    if (loadedServers >= global.servers.length) {
-        util.saveToLog("Servers up", "All servers booted up.", 0x37F554);
-        if (Config.verbose_logs) {
-            util.log("Dumping endpoint -> gamemode/region routing table");
-            for (const game of global.servers) {
-                console.log(`> ${Config.host}/#${game.id} -> ${game.region} | ${game.location} - ${game.gameMode}`);
-            }
-            console.log("\n");
-        }
-        let serverStartEndTime = performance.now();
-        console.log(`Server loaded in ${util.rounder(serverStartEndTime, 4)} milliseconds.`);
-        console.log(`[WEB SERVER]: Server listening on port ${Config.port}`);
-    }
-};
-
-// Start the HTTP Server & Load Game Servers
-server.listen(Config.port, () => {
-    Config.servers.forEach(server => {
-    // Load all of the servers.
-        loadGameServer(
-            server.share_client_server,
-            server.host,
-            server.port,
-            server.gamemode,
-            server.region,
-            server.location,
-            { id: server.id, maxPlayers: server.player_cap },
-            server.properties,
-            server.featured,
-            server.hidden,
-            server.private
-        );
-    });
-});
-
-// Upgrade HTTP connections to WebSocket connections if applicable
-server.on("upgrade", (req, socket, head) => {
-    wsServer.handleUpgrade(req, socket, head, (ws) => {
-        if (global.launchedOnMainServer) {
-            for (let i = 0; i < global.servers.length; i++) {
-                let server = global.servers[i];
-                if (server.gameManager) server.gameManager.socketManager.connect(ws, req);
-            }
         } else {
             ws.close();
         }
