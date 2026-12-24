@@ -1,37 +1,23 @@
 const SUBDOMAIN = "sawarras-io";
 const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
-const ROOM_MODES = [
-    { id: "ffa", name: "FFA", modes: ["ffa"] },
-    { id: "2tdm", name: "2TDM", modes: ["tdm"], props: { teams: 2 } },
-    { id: "3tdm", name: "3TDM", modes: ["tdm"], props: { teams: 3 } },
-    { id: "4tdm", name: "4TDM", modes: ["tdm"], props: { teams: 4 } },
-    { id: "maze-ffa", name: "Maze FFA", modes: ["ffa", "maze"] },
-    { id: "maze-2tdm", name: "Maze 2TDM", modes: ["tdm", "maze"], props: { teams: 2 } },
-    { id: "maze-4tdm", name: "Maze 4TDM", modes: ["tdm", "maze"], props: { teams: 4 } },
-    { id: "growth-ffa", name: "Growth FFA", modes: ["ffa", "growth"] },
-    { id: "growth-2tdm", name: "Growth 2TDM", modes: ["tdm", "growth"], props: { teams: 2 } },
-    { id: "growth-4tdm", name: "Growth 4TDM", modes: ["tdm", "growth"], props: { teams: 4 } },
-    { id: "arms-ffa", name: "Arms Race FFA", modes: ["ffa", "arms_race"] },
-    { id: "arms-2tdm", name: "Arms Race 2TDM", modes: ["tdm", "arms_race"], props: { teams: 2 } },
-    { id: "arms-4tdm", name: "Arms Race 4TDM", modes: ["tdm", "arms_race"], props: { teams: 4 } },
-    { id: "ar-growth-2tdm", name: "Growth Arms Race 2TDM", modes: ["tdm", "growth", "arms_race"], props: { teams: 2 } },
-    { id: "ar-growth-maze", name: "Growth Arms Race Maze 4TDM", modes: ["tdm", "growth", "arms_race", "maze"], props: { teams: 4 } },
-    { id: "siege", name: "Siege", modes: ["siege"] },
-    { id: "siege-blitz", name: "Siege Blitz Arms Race", modes: ["siege", "blitz", "arms_race"] },
-    { id: "siege-winter", name: "Siege Winter Festival", modes: ["siege", "winter_festival", "arms_race"] },
-    { id: "domination", name: "Domination", modes: ["domination"] },
-    { id: "ar-domination", name: "Arms Race Domination", modes: ["domination", "arms_race"] },
-    { id: "assault", name: "Assault", modes: ["assault"] },
-    { id: "mothership", name: "Mothership", modes: ["mothership"], props: { teams: 2 } },
-    { id: "ar-mothership", name: "Arms Race Mothership", modes: ["mothership", "arms_race"], props: { teams: 2 } },
-    { id: "tag", name: "Tag", modes: ["tag"] },
-    { id: "manhunt", name: "Manhunt Growth", modes: ["ffa", "manhunt", "growth"] },
-    { id: "space-ffa", name: "Space FFA", modes: ["ffa", "space"] },
-    { id: "space-3tdm", name: "Space Open 3TDM", modes: ["space", "open_tdm"], props: { round_arena: true, teams: 3 } },
-    { id: "tetromino-2tdm", name: "Tetromino 2TDM", modes: ["tdm", "tetromino"], props: { teams: 2 } },
-    { id: "labyrinth", name: "Labyrinth", modes: ["labyrinth"] },
-    { id: "sandbox", name: "Sandbox", modes: ["sandbox"] }
-];
+    servers: ROOM_MODES.map((room, i) => ({
+        share_client_server: false,
+        host: `${FULL_HOST}/${room.id}`,
+        port: 443,
+        id: room.id,
+        region: "sawarras.io",
+        location: room.name,
+        gamemode: room.modes,
+        player_cap: 40,
+        featured: i === 0,
+        hidden: false,
+        private: false,
+        properties: {
+            allow_server_travel: true,
+            bot_cap: 1,
+            ...(room.props || {})
+        }
+    })),
 
 
 module.exports = {
