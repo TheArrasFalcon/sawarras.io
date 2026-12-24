@@ -1,7 +1,6 @@
 const SUBDOMAIN = "sawarras-io";
 const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
-const SUBDOMAIN = "sawarras-io";
-const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
+
 
 const ROOM_MODES = [
     { id: "ffa", name: "FFA", modes: ["ffa"] },
