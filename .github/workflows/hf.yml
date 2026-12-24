@@ -4,7 +4,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - run: git push --force https://thearrasfalcon1:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/thearrasfalcon1/sawarras-io HEAD:main
