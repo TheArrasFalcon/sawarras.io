@@ -5,10 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - name: Track large files with Git LFS and push
+      - name: Push clean snapshot with Git LFS
         run: |
+          rm -rf .git
+          git init -b main
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
           git lfs install
-          git lfs migrate import --everything --above=9MB --yes
-          git push --force https://thearrasfalcon1:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/thearrasfalcon1/sawarras.io HEAD:main
+          git lfs track "*.png" "*.jpg" "*.jpeg" "*.gif" "*.webp" "*.ico" "*.mp3" "*.wav" "*.ogg" "*.mp4" "*.woff" "*.woff2" "*.ttf" "*.zip" "*.bin"
+          find . -type f -size +5M -not -path "./.git/*" -exec git lfs track "{}" +
+          git add .gitattributes
+          git add .
+          git commit -m "Deploy to Hugging Face"
+          git push --force https://thearrasfalcon1:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/thearrasfalcon1/sawarras.io main
