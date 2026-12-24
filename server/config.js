@@ -1,5 +1,5 @@
-const SUBDOMAIN = "sawarras-io";
-const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
+const HF_USER = "thearrasfalcon1";
+const FULL_HOST = `${HF_USER}-sawarras-io.hf.space`;
 
 
 const ROOM_MODES = [
