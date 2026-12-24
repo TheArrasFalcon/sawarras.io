@@ -216,33 +216,19 @@ class gameServer {
                     if (Config.allow_server_travel) {
                         res.writeHead(200);
                         res.end(JSON.stringify([{
-                            ip: this.host,
-                            id: this.webProperties.id,
-                            players: this.socketManager.clients.length,
-                            gameMode: this.name
-                        }]));
-                    } else {
-                        res.writeHead(404);
-                        res.end("Denied.");
-                    }
-                } break;
-                case "/isOnline": {
-                    res.writeHead(200);
-                    res.end("True");
-                } break;
-                default: {
-                    // Return the file
-                    res.writeHead(200);
-                    res.end("Not found");
-                } break;
-            }
-        }).listen(this.port);
-        // Reroute all the upgrade messages to our socket
-        this.httpServer.on("upgrade", (req, socket, head) => {
-            this.wsServer.handleUpgrade(req, socket, head, ws => {
-                if (req.url.startsWith("/api/editor")) this.editor.connect(ws, req);
-                else socketManager.connect(ws, req);
-            });
+    // Start our server
+    startServer() {
+        // Start the server and send data!
+        this.start();
+
+        console.log(`Game server #${this.webProperties.id} (${this.name}) successfully started.`);
+
+        if (this.parentPort) {
+            this.parentPort.postMessage([false, this.getInfo()]);
+            this.parentPort.postMessage(["doneLoading"]);
+        }
+    }
+
         });
     }
 
