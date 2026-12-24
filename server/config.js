@@ -1,23 +1,36 @@
 const SUBDOMAIN = "sawarras-io";
 const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
-    servers: ROOM_MODES.map((room, i) => ({
-        share_client_server: false,
-        host: `${FULL_HOST}/${room.id}`,
-        port: 443,
-        id: room.id,
-        region: "sawarras.io",
-        location: room.name,
-        gamemode: room.modes,
-        player_cap: 40,
-        featured: i === 0,
-        hidden: false,
-        private: false,
-        properties: {
-            allow_server_travel: true,
-            bot_cap: 1,
-            ...(room.props || {})
-        }
-    })),
+const SUBDOMAIN = "sawarras-io";
+const FULL_HOST = `${SUBDOMAIN}.onrender.com`;
+
+const ROOM_MODES = [
+    { id: "ffa", name: "FFA", modes: ["ffa"] },
+    { id: "2tdm", name: "2TDM", modes: ["tdm"], props: { teams: 2 } },
+    { id: "3tdm", name: "3TDM", modes: ["tdm"], props: { teams: 3 } },
+    { id: "4tdm", name: "4TDM", modes: ["tdm"], props: { teams: 4 } },
+    { id: "open-3tdm", name: "Open 3TDM", modes: ["open_tdm"], props: { teams: 3 } },
+    { id: "duos", name: "Duos", modes: ["duos"] },
+    { id: "squads", name: "Squads", modes: ["squads"] },
+    { id: "clan-wars", name: "Clan Wars", modes: ["clan_wars"] },
+    { id: "train-wars", name: "Train Wars", modes: ["train_wars"] },
+    { id: "maze-ffa", name: "Maze FFA", modes: ["ffa", "maze"] },
+    { id: "maze-2tdm", name: "Maze 2TDM", modes: ["tdm", "maze"], props: { teams: 2 } },
+    { id: "growth-2tdm", name: "Growth 2TDM", modes: ["tdm", "growth"], props: { teams: 2 } },
+    { id: "arms-4tdm", name: "Arms Race 4TDM", modes: ["tdm", "arms_race"], props: { teams: 4 } },
+    { id: "ar-growth-maze", name: "Growth Arms Race Maze 4TDM", modes: ["tdm", "growth", "arms_race", "maze"], props: { teams: 4 } },
+    { id: "siege-blitz", name: "Siege Blitz Arms Race", modes: ["siege_blitz", "arms_race"] },
+    { id: "siege-citadel", name: "Siege Citadel", modes: ["siege_citadel"] },
+    { id: "siege-fortress", name: "Siege Fortress", modes: ["siege_fortress"] },
+    { id: "domination", name: "Domination", modes: ["domination"], props: { teams: 2 } },
+    { id: "assault", name: "Assault Acropolis", modes: ["assault_acropolis"] },
+    { id: "mothership", name: "Mothership", modes: ["mothership"], props: { teams: 2 } },
+    { id: "tag", name: "Tag", modes: ["tag"], props: { teams: 4 } },
+    { id: "space", name: "Space Open 3TDM", modes: ["space", "open_tdm"], props: { round_arena: true, teams: 3 } },
+    { id: "dreadnoughts", name: "Old Dreadnoughts", modes: ["old_dreadnoughts"] },
+    { id: "outbreak", name: "Outbreak", modes: ["outbreak"] },
+    { id: "sandbox", name: "Sandbox", modes: ["sandbox"] }
+];
+
 
 
 module.exports = {
@@ -46,7 +59,7 @@ module.exports = {
     editor: true,
 
         servers: ROOM_MODES.map((room, i) => ({
-        share_client_server: true,
+        share_client_server: false,
         host: `${FULL_HOST}/${room.id}`,
         port: 443,
         id: room.id,
