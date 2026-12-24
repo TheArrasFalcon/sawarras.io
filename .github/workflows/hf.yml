@@ -1,0 +1,10 @@
+name: Sync to HF
+on: [push]
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force https://thearrasfalcon1:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/thearrasfalcon1/sawarras-io HEAD:main
