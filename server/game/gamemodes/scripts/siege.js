@@ -272,12 +272,15 @@ class Siege {
 
     spawnWave(waveId) {
     //yell at everyone
-        global.gameManager.socketManager.broadcast(`Wave ${waveId + 1} has started!`);
+        global.gameManager.socketManager.broadcast(`SLIIPERS ${waveId + 1} WILL KILL U!!`);
         util.log(`Wave ${waveId + 1} has started!`);
+
+        let bossTiles = global.gameManager.room.spawnable["bossSpawnTile"];
+        let getBossSpot = () => bossTiles?.length ? ran.choose(bossTiles).randomInside() : global.gameManager.room.random();
 
         //spawn bosses
         for (let boss of this.waves[waveId]) {
-            let spot = ran.choose(global.gameManager.room.spawnable["bossSpawnTile"]).randomInside();
+            let spot = getBossSpot();
 
             let enemy = this.spawnEnemyWrapper(spot, boss);
             enemy.define({ DANGER: 25 + enemy.SIZE / 5 });
@@ -286,11 +289,12 @@ class Siege {
         if (!Config.use_limited_waves) {
             //spawn fodder enemies
             for (let i = 0; i < this.waveId / 5; i++) {
-                this.spawnEnemyWrapper(ran.choose(global.gameManager.room.spawnable["bossSpawnTile"]).randomInside(), ran.choose(this.sentinelChoices));
+                this.spawnEnemyWrapper(getBossSpot(), ran.choose(this.fodderChoices));
             }
             for (let i = 0; i < this.waveId / 2; i++) {
-                this.spawnEnemyWrapper(ran.choose(global.gameManager.room.spawnable["bossSpawnTile"]).randomInside(), ran.choose(this.smallFodderChoices));
+                this.spawnEnemyWrapper(getBossSpot(), ran.choose(this.fodderChoices));
             }
+        }
         }
 
         // Update sanctuary tiers
