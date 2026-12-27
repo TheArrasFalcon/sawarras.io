@@ -84,7 +84,7 @@ class Domination {
 
     start() {
         this.gameActive = true;
-        for (let tile of global.gameManager.room.spawnable["Dominators"]) {
+        for (let tile of (global.gameManager.room.spawnable["Dominators"] || [])) {
             this.spawnDominators(tile, TEAM_ENEMIES, tile.bluePrint.COLOR);
         }
     }
