@@ -216,19 +216,6 @@ class gameServer {
                     if (Config.allow_server_travel) {
                         res.writeHead(200);
                         res.end(JSON.stringify([{
-    // Start our server
-    startServer() {
-        // Start the server and send data!
-        this.start();
-
-        console.log(`Game server #${this.webProperties.id} (${this.name}) successfully started.`);
-
-        if (this.parentPort) {
-            this.parentPort.postMessage([false, this.getInfo()]);
-            this.parentPort.postMessage(["doneLoading"]);
-        }
-    }
-
         });
     }
 
