@@ -283,6 +283,7 @@ class gameServer {
     // Are we starting for the first time?
         if (!softStart) {
             let overrideRoom = true;
+            Config.room_setup = ["room_default"];
             // Get gamemode
             for (let gamemode of this.gamemode) {
                 let mode = require(`./game/gamemodes/config/${gamemode}.js`);
@@ -309,7 +310,7 @@ class gameServer {
             this.definitionsCombiner.loadDefinitions(false);
 
             // Get the tile definitions
-            if (this.parentPort) this.loaderGlobal.loadRooms(false);
+            if (this.loaderGlobal) this.loaderGlobal.loadRooms(false);
 
             // Also load all mockups if needed.
             if (Config.load_all_mockups) global.loadAllMockups(false);
@@ -484,7 +485,8 @@ class gameServer {
     // Get the room setup(s)
         for (let filename of Config.room_setup) {
             // ... get the current setup
-            this.currentRoom = require(`./game/roomSetup/rooms/${filename}.js`);
+            delete require.cache[require.resolve(`./game/roomSetup/rooms/${filename}.js`)];
+this.currentRoom = require(`./game/roomSetup/rooms/${filename}.js`);
             Config.roomHeight = this.currentRoom.length;
             Config.roomWidth = this.currentRoom[0].length;
 
