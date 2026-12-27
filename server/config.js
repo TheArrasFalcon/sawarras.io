@@ -1,5 +1,5 @@
-const HF_USER = "thearrasfalcon1";
-const FULL_HOST = `${HF_USER}-sawarras-io.hf.space`;
+const RENDER_APP = "sawarras-io";
+const FULL_HOST = `${RENDER_APP}.onrender.com`;
 
 
 const ROOM_MODES = [
