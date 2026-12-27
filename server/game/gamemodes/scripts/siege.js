@@ -272,7 +272,7 @@ class Siege {
 
     spawnWave(waveId) {
     //yell at everyone
-        global.gameManager.socketManager.broadcast(`SLIIPERS ${waveId + 1} WILL KILL U!!`);
+        global.gameManager.socketManager.broadcast(`SLLIPERS ${waveId + 1} WILL KILL U!!`);
         util.log(`Wave ${waveId + 1} has started!`);
 
         let bossTiles = global.gameManager.room.spawnable["bossSpawnTile"];
@@ -295,7 +295,6 @@ class Siege {
                 this.spawnEnemyWrapper(getBossSpot(), ran.choose(this.fodderChoices));
             }
         }
-        }
 
         // Update sanctuary tiers
         let newSancTier = Math.min(Math.floor(this.waveId / 5) + 1, 6);
@@ -303,7 +302,7 @@ class Siege {
             for (let sanc of this.sanctuaries) {
                 this.defineSanctuary(sanc, `sanctuaryTier${newSancTier}`);
             }
-            global.gameManager.socketManager.broadcast(`The sanctuaries have been upgraded to Tier ${newSancTier}`);
+            global.gameManager.socketManager.broadcast(`Your fried hotdogs have been upgraded to Tier ${newSancTier}`);
             this.sanctuaryTier = newSancTier;
         }
     }
