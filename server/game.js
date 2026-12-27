@@ -321,12 +321,12 @@ class gameServer {
             // Initalize the room
             this.setRoom();
 
-            setTimeout(() => {
-                // Set the gamemode manager
-                this.gamemodeManager.redefine(this);
-                // Wake it up
-                this.gamemodeManager.request("start");
-            }, 200);
+        setTimeout(() => {
+            global.gameManager = this;
+            this.gamemodeManager.redefine(this);
+            this.gamemodeManager.request("start");
+           }, 200);
+
 
             // Check if we have a server travel properties.
             if (Config.server_travel) {
