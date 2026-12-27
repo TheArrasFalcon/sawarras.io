@@ -1,3 +1,4 @@
+require("events").EventEmitter.defaultMaxListeners = 0;
 const { workerData, parentPort } = require("worker_threads");
 
 // Load required game components
