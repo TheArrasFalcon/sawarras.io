@@ -1,9 +1,12 @@
 const RENDER_APP = "sawarras-io";
 const FULL_HOST = `${RENDER_APP}.onrender.com`;
 
-
-const ROOM_MODES = [
+const PINNED_MODES = [
     { id: "ffa", name: "FFA", modes: ["ffa"] },
+    { id: "sandbox", name: "Sandbox", modes: ["sandbox"] }
+];
+
+const ROTATING_MODES = [
     { id: "2tdm", name: "2TDM", modes: ["tdm"], props: { teams: 2 } },
     { id: "3tdm", name: "3TDM", modes: ["tdm"], props: { teams: 3 } },
     { id: "4tdm", name: "4TDM", modes: ["tdm"], props: { teams: 4 } },
@@ -26,16 +29,23 @@ const ROOM_MODES = [
     { id: "tag", name: "Tag", modes: ["tag"], props: { teams: 4 } },
     { id: "space", name: "Space Open 3TDM", modes: ["space", "open_tdm"], props: { round_arena: true, teams: 3 } },
     { id: "dreadnoughts", name: "Old Dreadnoughts", modes: ["old_dreadnoughts"] },
-    { id: "outbreak", name: "Outbreak", modes: ["outbreak"] },
-    { id: "sandbox", name: "Sandbox", modes: ["sandbox"] }
+    { id: "outbreak", name: "Outbreak", modes: ["outbreak"] }
 ];
 
+// Pick 6 rotating modes based on the current 6-hour window (+ 2 pinned = 8 total)
+const ROTATION_SLOTS = 6;
+const windowIndex = Math.floor(Date.now() / (1000 * 60 * 60 * 6));
+const startIdx = (windowIndex * ROTATION_SLOTS) % ROTATING_MODES.length;
+const selectedRotating = Array.from({ length: ROTATION_SLOTS }, (_, i) =>
+    ROTATING_MODES[(startIdx + i) % ROTATING_MODES.length]
+);
 
+const ACTIVE_ROOMS = [...PINNED_MODES, ...selectedRotating];
 
 module.exports = {
     // Public
     index: "index.html",
-    host: FULL_HOST, 
+    host: FULL_HOST,
     port: process.env.PORT || 3000,
 
     // Server
@@ -45,37 +55,28 @@ module.exports = {
     verbose_logs: false,
     visible_list_interval: 250,
     delta_entities: true,
-    per_message_deflate: {
-        threshold: 1024,
-        concurrencyLimit: 10,
-        zlibDeflateOptions: {
-            level: 3,
-            memLevel: 8
-        }
-    },
+    per_message_deflate: false,
     max_fov: 25000,
     view_extra_margin: 150,
     editor: true,
 
-        servers: ROOM_MODES.map((room, i) => ({
+    servers: ACTIVE_ROOMS.map((room, i) => ({
         share_client_server: true,
         host: `${FULL_HOST}/${room.id}`,
         id: room.id,
         region: "sawarras.io",
         location: room.name,
         gamemode: room.modes,
-        player_cap: 40,
+        player_cap: 80,
         featured: i === 0,
         hidden: false,
         private: false,
         properties: {
             allow_server_travel: true,
-            bot_cap: 1,
+            bot_cap: 10,
             ...(room.props || {})
         }
     })),
-
-
 
     // Web Server
     allow_ACAO: false,
