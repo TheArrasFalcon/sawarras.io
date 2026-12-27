@@ -173,7 +173,7 @@ class gameServer {
             region: this.region,
             serverhost: this.serverhost,
             location: this.location,
-            gameMode: this.name,
+            gameMode: Array.isArray(this.name) ? this.name : [this.name],
             gameManager: includegameManager ? this : false
         }
     }
