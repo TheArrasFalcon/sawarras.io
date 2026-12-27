@@ -307,7 +307,7 @@ class Siege {
     // runs once when the server starts
     start(mazeType) {
         this.gameActive = true;
-        for (let tile of this.room.spawnable[TEAM_BLUE]) {
+        for (let tile of (this.room.spawnable[TEAM_BLUE] || [])) {
             tile.color = tile.bluePrint.COLOR;
             this.leftSanctuaries += 1;
             this.spawnSanctuary(tile, TEAM_BLUE, "sanctuaryTier1");
