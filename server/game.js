@@ -173,7 +173,7 @@ class gameServer {
             region: this.region,
             serverhost: this.serverhost,
             location: this.location,
-            gameMode: Array.isArray(this.name) ? this.name : [this.name],
+            gameMode: this.name,
             gameManager: includegameManager ? this : false
         }
     }
@@ -302,7 +302,7 @@ class gameServer {
             this.runSpeed = Config.run_speed;
 
             // Update the server gamemode name
-            this.name = this.location || this.gamemode.map(x => getName(x, Config) || (x[0].toUpperCase() + x.slice(1))).join(" ");
+            this.name = this.gamemode.map(x => getName(x, Config) || (x[0].toUpperCase() + x.slice(1))).join(" ");
 
             this.showConsoleLoggings = false; // We do not like duplicate messages that uses console.log();
 
