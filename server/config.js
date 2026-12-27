@@ -49,7 +49,7 @@ module.exports = {
     port: process.env.PORT || 3000,
 
     // Server
-    broadcast_divisor: 1,
+    broadcast_divisor: 2,
     enable_entity_sleep: true,
     load_all_mockups: false,
     verbose_logs: false,
