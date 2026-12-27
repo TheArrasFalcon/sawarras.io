@@ -58,9 +58,8 @@ module.exports = {
     editor: true,
 
         servers: ROOM_MODES.map((room, i) => ({
-        share_client_server: false,
+        share_client_server: true,
         host: `${FULL_HOST}/${room.id}`,
-        port: 443,
         id: room.id,
         region: "sawarras.io",
         location: room.name,
@@ -75,6 +74,7 @@ module.exports = {
             ...(room.props || {})
         }
     })),
+
 
 
     // Web Server
