@@ -66,7 +66,7 @@ class Assault {
 
     start() {
         this.gameActive = true;
-        for (let tile of this.room.spawnable["assaultDominators"]) {
+        for (let tile of (this.room.spawnable["assaultDominators"] || [])) {
             this.leftDominators += 1;
             tile.color = tile.bluePrint.COLOR;
             if (tile.isSanctuary) {
