@@ -137,7 +137,7 @@ class gameServer {
         return {
             hidden: this.serverProperties.hidden ?? false,
             ip: this.host === "localhost" ? `${this.host}:${this.port}` : this.host,
-            port: this.port,
+            port: this.host === "localhost" ? this.port : 443,
             players: this.socketManager.clients.length,
             maxPlayers: this.webProperties.maxPlayers ?? this.webProperties.player_cap ?? 80,
             id: this.webProperties.id,
