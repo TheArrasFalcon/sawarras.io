@@ -357,7 +357,7 @@ server.listen(Config.port, () => {
 // Upgrade HTTP connections to WebSocket connections routed by URL path (/id)
 server.on("upgrade", (req, socket, head) => {
     wsServer.handleUpgrade(req, socket, head, (ws) => {
-        const roomId = (req.url || "").split("?")[0].replace(/^\/+/, "");
+        const roomId = (req.url || "").split("?")[0].replace(/^\/+|\/+$/g, "").split("/")[0];
         const targetServer = global.servers.find(s => s && s.id === roomId && s.gameManager)
                           || global.servers.find(s => s && s.gameManager);
         if (targetServer) {
