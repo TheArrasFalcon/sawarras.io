@@ -295,12 +295,13 @@ function loadGameServer(loadViaMain = false, host, port, gamemode, region, locat
         global.servers.push({ loadedViaMainServer: true, id: webProperties.id });
         setTimeout(() => {
             global.launchedOnMainServer = true;
-                        GLOBAL.loadRooms(true);
-            const gameInstance = new (require("./game.js").gameServer)(
+            GLOBAL.loadRooms(true);
+            new (require("./game.js").gameServer)(
                 `${Config.host}/${webProperties.id}`,
                 Config.port,
                 gamemode,
                 region,
+                Config.host,
                 location,
                 webProperties,
                 properties,
@@ -309,7 +310,6 @@ function loadGameServer(loadViaMain = false, host, port, gamemode, region, locat
                 isPrivate,
                 false
             );
-            global.servers[index] = Object.assign(global.servers[index], gameInstance);
         }, 50 * index);
     }
 }
