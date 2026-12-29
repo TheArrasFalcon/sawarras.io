@@ -15,7 +15,7 @@ let { gamemodeManager } = require("./game/gamemodeManager.js");
 
 // Gamemode names
 const getName = (name, gamemodeData) => {
-    const nameMap = { // commented-out gamemodes haven't been implemented yet
+    const nameMap = {
         // FFA
         ffa: "FFA",
         halloween: "Halloween",
@@ -40,26 +40,19 @@ const getName = (name, gamemodeData) => {
         assault_line: "Assault Line",
         assault_trenches: "Assault Trenches",
         assault_yinyang: "Assault Yin Yang",
-        //ctf: "Capture The Flag",
         domination: `${gamemodeData.teams} Team Domination`,
-        //elimination: "Elimination",
-        //grudge_ball: "Grudge Ball",
         mothership: `${gamemodeData.teams} Team Mothership`,
         old_siege: "Old Siege",
-        //pandemic: "Pandemic",
         siege_blitz: "Siege Blitz",
         siege_citadel: "Siege Citadel",
         siege_classic: "Siege Classic",
         siege_fortress: "Siege Fortress",
-        //soccer: "Soccer",
         tag: `${gamemodeData.teams} Team Tag`,
 
         // Sandbox
         sandbox: "Sandbox",
 
         // Lobbies
-        //forge: "Forge",
-        //old_forge: "Old Forge",
         limbo: "Limbo",
         nexus: "Nexus",
 
@@ -71,38 +64,26 @@ const getName = (name, gamemodeData) => {
         blackout: "Blackout",
         classic: "Classic",
         diep: "Diep",
-        //dreadnoughts: "Dreadnoughts",
         old_dreadnoughts: "Old Dreadnoughts",
         fast: "Fast",
         growth: "Growth",
-        //old_growth: "Old Growth",
-        //overgrowth: "Overgrowth",
-        //half: "Half",
-        //manhunt: "Manhunt",
         march_madness: "March Madness",
         maze: "Maze",
-        //labyrinth: "Labyrinth",
-        //old_labyrinth: "Old Labyrinth",
-        //magic_maze: "Magic Maze",
         rock: "Rock",
-        //pumpkin_patch: "Pumpkin Patch",
         outbreak: "Outbreak",
         portal: "Portal",
         retrograde: "Retrograde",
-        //skinwalkers: "Skinwalkers",
         space: "Space"
     };
     return nameMap[name];
-}
+};
 
 // Here is our actual game server
 class gameServer {
     constructor(host, port, gamemode, region, serverHost, location, webProperties, serverProperties, isfeatured, isUnlisted, isPrivate, parentPort, loaderGlobal) {
-    // Override the default settings in Config.js.
         Object.keys(serverProperties).forEach(key => {
             Config[key] = serverProperties[key];
-        })
-        // Define host, port, gamemode, region, and publicly define webProperties, and serverProperties.
+        });
         this.host = host;
         this.port = port;
         this.gamemode = gamemode;
@@ -123,7 +104,6 @@ class gameServer {
             }
         );
         this.loaderGlobal = loaderGlobal;
-        // Initalize.
         this.roomSpeed = Config.game_speed;
         this.runSpeed = Config.run_speed;
         this.clients = [];
@@ -142,19 +122,13 @@ class gameServer {
         this.gameHandler = new gameHandler(this);
         this.gameSpeedCheckHandler = new speedcheckloop(this);
 
-        // Modify the console log with an instance index on it.
         if (!global.launchedOnMainServer) {
             console._log = console.log;
             console.log = (...args) => this.showConsoleLoggings && console._log(`[I${workerData.index}]`, ...args);
         }
 
-        // Make it public
         global.gameManager = this;
-
-        // Don't forget to bind our manager!
         this.gamemodeManager = new gamemodeManager(this);
-
-        // Start the party
         this.startServer();
     }
 
@@ -175,14 +149,12 @@ class gameServer {
             location: this.location,
             gameMode: this.name,
             gameManager: includegameManager ? this : false
-        }
+        };
     }
 
     // Create a new web server class to handle incoming requests
     startWebServer(socketManager) {
-    // Create the socket
         this.wsServer = new ws.WebSocketServer({ noServer: true });
-        // Create the http server
         this.httpServer = http.createServer((req, res) => {
             res.setHeader("Access-Control-Allow-Origin", "*");
             res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
@@ -231,15 +203,24 @@ class gameServer {
                     res.end("True");
                 } break;
                 default: {
-                    // Return the file
                     res.writeHead(200);
+                    res.end("Not found");
+                } break;
+            }
+        }).listen(this.port);
+
+        this.httpServer.on("upgrade", (req, socket, head) => {
+            this.wsServer.handleUpgrade(req, socket, head, ws => {
+                if (req.url.startsWith("/api/editor")) this.editor.connect(ws, req);
+                else socketManager.connect(ws, req);
+            });
+        });
+    }
+
     // Start our server
     startServer() {
-    // This code is for loading through the main server only!
         if (!this.parentPort) {
-            // Start the server
             this.start();
-            // Send the info to the main server so the client can get the info. (in a expensive way)
             for (let i = 0; i < global.servers.length; i++) {
                 let server = global.servers[i];
                 if (server.loadedViaMainServer && server.id === this.webProperties.id) {
@@ -249,25 +230,14 @@ class gameServer {
             console.log(global.servers.length == 1 ? "Your game server has successfully started." : "Game server " + this.name + " successfully booted up via main server (port " + this.port + ")");
             onServerLoaded();
             return;
-        };
+        }
 
-        // Start the WS Server
         this.startWebServer(this.socketManager);
-
-        // Start the server and send data!
         this.start();
-
-        // If no errors has accoured then annouce that the game server has succssfully booted up.
         console.log("Game server " + this.name + " successfully started. Listening on port", this.port);
-
-        // Send the info to the main server so the client can get the info.
         this.parentPort.postMessage([false, this.getInfo()]);
-
-        // let the main server know that it successfully booted.
         this.parentPort.postMessage(["doneLoading"]);
     }
-
-    // Start our game
     start(softStart = false) {
     // Are we starting for the first time?
         if (!softStart) {
