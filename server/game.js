@@ -219,12 +219,11 @@ class gameServer {
 
     // Start our server
     startServer() {
-        if (!this.parentPort) {
-            this.start();
             for (let i = 0; i < global.servers.length; i++) {
                 let server = global.servers[i];
-                if (server.loadedViaMainServer && server.id === this.webProperties.id) {
+                if (server.loadedViaMainServer) {
                     global.servers[i] = this.getInfo(true);
+                    break;
                 }
             }
             console.log(global.servers.length == 1 ? "Your game server has successfully started." : "Game server " + this.name + " successfully booted up via main server (port " + this.port + ")");
