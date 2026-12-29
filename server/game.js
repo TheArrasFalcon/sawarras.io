@@ -215,7 +215,7 @@ class gameServer {
                 else socketManager.connect(ws, req);
             });
         });
-
+    }
     // Start our server
     startServer() {
         if (!this.parentPort) {
