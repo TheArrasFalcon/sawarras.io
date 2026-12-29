@@ -214,11 +214,10 @@ class gameServer {
                 if (req.url.startsWith("/api/editor")) this.editor.connect(ws, req);
                 else socketManager.connect(ws, req);
             });
-        });
-    }
-
     // Start our server
     startServer() {
+        if (!this.parentPort) {
+            this.start();
             for (let i = 0; i < global.servers.length; i++) {
                 let server = global.servers[i];
                 if (server.loadedViaMainServer) {
@@ -236,6 +235,7 @@ class gameServer {
         console.log("Game server " + this.name + " successfully started. Listening on port", this.port);
         this.parentPort.postMessage([false, this.getInfo()]);
         this.parentPort.postMessage(["doneLoading"]);
+    }
     }
     start(softStart = false) {
     // Are we starting for the first time?
