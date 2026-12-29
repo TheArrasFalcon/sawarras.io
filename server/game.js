@@ -233,19 +233,6 @@ class gameServer {
                 default: {
                     // Return the file
                     res.writeHead(200);
-                    res.end("Not found");
-                } break;
-            }
-        }).listen(this.port);
-        // Reroute all the upgrade messages to our socket
-        this.httpServer.on("upgrade", (req, socket, head) => {
-            this.wsServer.handleUpgrade(req, socket, head, ws => {
-                if (req.url.startsWith("/api/editor")) this.editor.connect(ws, req);
-                else socketManager.connect(ws, req);
-            })
-        });
-    }
-
     // Start our server
     startServer() {
     // This code is for loading through the main server only!
@@ -253,17 +240,16 @@ class gameServer {
             // Start the server
             this.start();
             // Send the info to the main server so the client can get the info. (in a expensive way)
- for (let i = 0; i < global.servers.length; i++) {
-    let server = global.servers[i];
-    if (server.loadedViaMainServer && server.id === this.webProperties.id) {
-        global.servers[i] = this.getInfo(true);
-    }
-}
+            for (let i = 0; i < global.servers.length; i++) {
+                let server = global.servers[i];
+                if (server.loadedViaMainServer && server.id === this.webProperties.id) {
+                    global.servers[i] = this.getInfo(true);
+                }
             }
             console.log(global.servers.length == 1 ? "Your game server has successfully started." : "Game server " + this.name + " successfully booted up via main server (port " + this.port + ")");
             onServerLoaded();
             return;
-        }
+        };
 
         // Start the WS Server
         this.startWebServer(this.socketManager);
