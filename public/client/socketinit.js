@@ -1542,7 +1542,7 @@ let incoming = async function(message, socket) {
 }
 const socketInit = () => {
     window.resizeEvent();
-    let socket = new WebSocket(protocols[location.protocol] + location.host);
+let socket = new WebSocket(protocols[location.protocol] + location.host + "/" + location.hash.replace("#", ""));
     // Set up our socket
     socket.binaryType = "arraybuffer";
     socket.open = false;
