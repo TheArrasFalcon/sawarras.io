@@ -238,7 +238,6 @@ class gameServer {
         this.parentPort.postMessage([false, this.getInfo()]);
         this.parentPort.postMessage(["doneLoading"]);
     }
-    }
     start(softStart = false) {
     // Are we starting for the first time?
         if (!softStart) {
