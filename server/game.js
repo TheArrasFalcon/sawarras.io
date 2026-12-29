@@ -214,6 +214,8 @@ class gameServer {
                 if (req.url.startsWith("/api/editor")) this.editor.connect(ws, req);
                 else socketManager.connect(ws, req);
             });
+        });
+
     // Start our server
     startServer() {
         if (!this.parentPort) {
