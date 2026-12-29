@@ -1,7 +1,10 @@
-const FULL_HOST = "YOUR-CODESPACE-URL.app.github.dev";
+const fs = require("fs");
+const path = require("path");
 
-const ROOM_MODES = [
-    // Classic & FFA
+const RENDER_APP = "sawarras-io";
+const FULL_HOST = `${RENDER_APP}.onrender.com`;
+
+const ALL_MODES = [
     { id: "ffa", name: "FFA", modes: ["ffa"] },
     { id: "halloween", name: "Halloween", modes: ["halloween"] },
     { id: "classic-ffa", name: "Classic FFA", modes: ["ffa", "classic"] },
@@ -11,15 +14,11 @@ const ROOM_MODES = [
     { id: "blackout-ffa", name: "Blackout FFA", modes: ["ffa", "blackout"] },
     { id: "portal-ffa", name: "Portal FFA", modes: ["ffa", "portal"] },
     { id: "rock-ffa", name: "Rock FFA", modes: ["ffa", "rock"] },
-
-    // Squads & Wars
     { id: "duos", name: "Duos", modes: ["duos"] },
     { id: "trios", name: "Trios", modes: ["trios"] },
     { id: "squads", name: "Squads", modes: ["squads"] },
     { id: "clan-wars", name: "Clan Wars", modes: ["clan_wars"] },
     { id: "train-wars", name: "Train Wars", modes: ["train_wars"] },
-
-    // TDM & Open TDM
     { id: "2tdm", name: "2TDM", modes: ["tdm"], props: { teams: 2 } },
     { id: "3tdm", name: "3TDM", modes: ["tdm"], props: { teams: 3 } },
     { id: "4tdm", name: "4TDM", modes: ["tdm"], props: { teams: 4 } },
@@ -27,8 +26,6 @@ const ROOM_MODES = [
     { id: "open-3tdm", name: "Open 3TDM", modes: ["open_tdm"], props: { teams: 3 } },
     { id: "open-4tdm", name: "Open 4TDM", modes: ["open_tdm"], props: { teams: 4 } },
     { id: "tetromino", name: "4 Team Tetromino", modes: ["tetromino"], props: { teams: 4 } },
-
-    // Maze, Growth & Arms Race Combos
     { id: "maze-ffa", name: "Maze FFA", modes: ["ffa", "maze"] },
     { id: "maze-2tdm", name: "Maze 2TDM", modes: ["tdm", "maze"], props: { teams: 2 } },
     { id: "maze-4tdm", name: "Maze 4TDM", modes: ["tdm", "maze"], props: { teams: 4 } },
@@ -37,8 +34,6 @@ const ROOM_MODES = [
     { id: "arms-2tdm", name: "Arms Race 2TDM", modes: ["tdm", "arms_race"], props: { teams: 2 } },
     { id: "arms-4tdm", name: "Arms Race 4TDM", modes: ["tdm", "arms_race"], props: { teams: 4 } },
     { id: "ar-growth-maze", name: "Growth Arms Race Maze 4TDM", modes: ["tdm", "growth", "arms_race", "maze"], props: { teams: 4 } },
-
-    // Assault
     { id: "assault-acropolis", name: "Assault Acropolis", modes: ["assault_acropolis"] },
     { id: "assault-booster", name: "Assault Booster", modes: ["assault_booster"] },
     { id: "assault-bunker", name: "Assault Bunker", modes: ["assault_bunker"] },
@@ -46,15 +41,11 @@ const ROOM_MODES = [
     { id: "assault-line", name: "Assault Line", modes: ["assault_line"] },
     { id: "assault-trenches", name: "Assault Trenches", modes: ["assault_trenches"] },
     { id: "assault-yinyang", name: "Assault Yin Yang", modes: ["assault_yinyang"] },
-
-    // Siege
     { id: "siege-blitz", name: "Siege Blitz Arms Race", modes: ["siege_blitz", "arms_race"] },
     { id: "siege-citadel", name: "Siege Citadel", modes: ["siege_citadel"] },
     { id: "siege-classic", name: "Siege Classic", modes: ["siege_classic"] },
     { id: "siege-fortress", name: "Siege Fortress", modes: ["siege_fortress"] },
     { id: "old-siege", name: "Old Siege", modes: ["old_siege"] },
-
-    // Minigames, Special & Lobbies
     { id: "domination", name: "Domination", modes: ["domination"], props: { teams: 2 } },
     { id: "mothership", name: "Mothership", modes: ["mothership"], props: { teams: 2 } },
     { id: "tag", name: "4 Team Tag", modes: ["tag"], props: { teams: 4 } },
@@ -68,6 +59,15 @@ const ROOM_MODES = [
     { id: "sandbox", name: "Sandbox", modes: ["sandbox"] }
 ];
 
+// Filter out any modes whose config file does not exist in this fork
+const VALID_MODES = ALL_MODES.filter(room =>
+    room.modes.every(m => fs.existsSync(path.join(__dirname, "game/gamemodes/config", `${m}.js`)))
+);
+
+// Shuffle all valid modes and pick 5 random unique servers on startup/rotation
+const shuffled = [...VALID_MODES].sort(() => Math.random() - 0.5);
+const ACTIVE_ROOMS = shuffled.slice(0, 5);
+
 module.exports = {
     // Public
     index: "index.html",
@@ -75,7 +75,7 @@ module.exports = {
     port: process.env.PORT || 3000,
 
     // Server
-    broadcast_divisor: 1,
+    broadcast_divisor: 2,
     enable_entity_sleep: true,
     load_all_mockups: false,
     verbose_logs: false,
@@ -86,7 +86,7 @@ module.exports = {
     view_extra_margin: 150,
     editor: true,
 
-    servers: ROOM_MODES.map((room, i) => ({
+    servers: ACTIVE_ROOMS.map((room, i) => ({
         share_client_server: true,
         host: `${FULL_HOST}/${room.id}`,
         id: room.id,
@@ -99,7 +99,7 @@ module.exports = {
         private: false,
         properties: {
             allow_server_travel: true,
-            bot_cap: 20,
+            bot_cap: 5,
             ...(room.props || {})
         }
     })),
