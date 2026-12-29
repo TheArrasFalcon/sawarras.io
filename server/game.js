@@ -165,7 +165,7 @@ class gameServer {
             ip: this.host === "localhost" ? `${this.host}:${this.port}` : this.host,
             port: this.port,
             players: this.socketManager.clients.length,
-            maxPlayers: this.webProperties.maxPlayers,
+            maxPlayers: this.webProperties.maxPlayers ?? this.webProperties.player_cap ?? 80,
             id: this.webProperties.id,
             featured: this.featured,
             unlisted: this.unlisted,
@@ -253,9 +253,12 @@ class gameServer {
             // Start the server
             this.start();
             // Send the info to the main server so the client can get the info. (in a expensive way)
-            for (let i = 0; i < global.servers.length; i++) {
-                let server = global.servers[i];
-                if (server.loadedViaMainServer) global.servers[i] = this.getInfo(true);
+ for (let i = 0; i < global.servers.length; i++) {
+    let server = global.servers[i];
+    if (server.loadedViaMainServer && server.id === this.webProperties.id) {
+        global.servers[i] = this.getInfo(true);
+    }
+}
             }
             console.log(global.servers.length == 1 ? "Your game server has successfully started." : "Game server " + this.name + " successfully booted up via main server (port " + this.port + ")");
             onServerLoaded();
