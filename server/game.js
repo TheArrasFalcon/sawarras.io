@@ -263,7 +263,7 @@ class gameServer {
             console.log(global.servers.length == 1 ? "Your game server has successfully started." : "Game server " + this.name + " successfully booted up via main server (port " + this.port + ")");
             onServerLoaded();
             return;
-        };
+        }
 
         // Start the WS Server
         this.startWebServer(this.socketManager);
